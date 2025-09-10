@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>短劇公社</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>短劇公社</h1>
+    <div class="spacer"></div>
+    <button id="logoutBtn" class="outline">登出</button>
+  </header>
+  <main class="container">
+    <section>
+      <div class="controls">
+        <input id="search" type="search" placeholder="搜尋檔名..." />
+        <span id="count" class="muted"></span>
+      </div>
+      <ul id="list" class="grid"></ul>
+    </section>
+    <section class="player">
+      <video id="player" controls preload="metadata" playsinline></video>
+      <div id="now" class="muted"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

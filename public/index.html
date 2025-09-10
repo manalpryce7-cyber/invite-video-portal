@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>邀請碼入口｜短劇站</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="gate">
+  <div class="card">
+    <h1>輸入邀請碼</h1>
+    <p class="muted">請輸入樂娛影視您邀請碼，立即觀看短劇</p>
+    <form id="loginForm">
+      <input id="code" type="text" placeholder="例如：VIP123" required />
+      <button type="submit">進入</button>
+      <div id="msg" class="msg"></div>
+    </form>
+  </div>
+  <script>
+    const form = document.getElementById('loginForm')
+    const msg = document.getElementById('msg')
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      msg.textContent = ''
+      const code = document.getElementById('code').value.trim()
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code })
+      })
+      const data = await res.json()
+      if (data.ok) {
+        location.href = '/app'
+      } else {
+        msg.textContent = data.error === 'INVALID_CODE' ? '邀請碼錯誤' : '登入失敗'
+      }
+    })
+  </script>
+</body>
+</html>

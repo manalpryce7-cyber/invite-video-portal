@@ -1,0 +1,1 @@
+1. npm install\n2. npm start\n3. 開 http://localhost:3000\n邀請碼: VIP123 或 ABCD5678\n影片放在 media/子資料夾\n支援搜尋劇名與集數，高亮關鍵字，可點擊高亮直接播放影片
